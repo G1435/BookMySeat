@@ -1,31 +1,25 @@
-const express = require('express');
-const mongoose = require('mongoose');
-const dotenv = require('dotenv');
-const authRoutes = require('./routes/auth');
-const movieRoutes = require('./routes/movies');
-const bookingRoutes = require('./routes/bookings');
+const express = require('express')
+const mongoose = require('mongoose')
+const path = require('path')
 
-dotenv.config();
+console.log("🔥 Server file started")
 
-const app = express();
-const PORT = process.env.PORT || 5000;
+const app = express()
 
-// Middleware
-app.use(express.json());
-app.use(express.static('public'));
+app.use(express.json())
+app.use(express.static(path.join(__dirname, 'public')))
 
-// MongoDB connection
-mongoose.connect(process.env.MONGODB_URI, { useNewUrlParser: true, useUnifiedTopology: true })
-    .then(() => console.log('MongoDB connected'))
-    .catch(err => console.error('MongoDB connection error:', err));
+// MongoDB
+mongoose.connect('mongodb://127.0.0.1:27017/movieDB')
+.then(() => console.log("✅ MongoDB Connected"))
+.catch(err => console.log(err))
 
-// Routes
-app.use('/api/register', authRoutes);
-app.use('/api/login', authRoutes);
-app.use('/api/movies', movieRoutes);
-app.use('/api/bookings', bookingRoutes);
+// TEST ROUTE
+app.get('/', (req, res) => {
+  res.send("Server Working ✅")
+})
 
-// Start server
-app.listen(PORT, () => {
-    console.log(`Server is running on http://localhost:${PORT}`);
-});
+// START SERVER
+app.listen(3000, () => {
+  console.log("🚀 Server running at http://localhost:3000")
+})
